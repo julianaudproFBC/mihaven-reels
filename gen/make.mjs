@@ -1,7 +1,7 @@
 // Agent Reels Mi-Haven : fabrique UN nouveau Reel à chaque appel (format, logement, accroche et musique tournent),
 // écrit gen/build/index.html + gen/build/meta.json, et note le choix dans history.json.
 // Règles Mi-Haven : « nous », aucun prix, aucun nom de logement ni de propriétaire, aucune info inventée sur un bien.
-// Seules infos chiffrées autorisées : 48 logements ; Casablanca, Marrakech, El Jadida ; prêt en moins de 21 jours.
+// Seules infos chiffrées autorisées : 29 logements ; Casablanca, Marrakech, El Jadida ; prêt en moins de 21 jours.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -81,15 +81,15 @@ T.carnet = () => { const p = freshProps()[0], ph = take(p, 10), pos = [[90, 470,
       { k: 'text', cls: 'serif dark', html: big, x: 80, y: 200, size: 130, a: 0, b: 3.2, din: .01 },
       ...pos.map(([x, y, rot], i) => ({ k: 'polaroid', src: ph[i], cap: '', x, y, rot, w: 560, h: 600, a: i ? i * .65 : -.6, b: 3.2, z: 10 + i, din: .45 })),
       ...soft(ph.slice(4, 10), 2.9, 1.3), dimB(2.9, e), prog(2.9, e), ...endTrav(e)] }; };
-// 5 · mosaïque 48 logements, propriétaires
-T.mosaique = () => { const all = []; const ps = shuffle(props); for (let i = 0; i < 48; i++) { const p = ps[i % ps.length]; all.push(src(p, pick(photos(p)))); }
+// 5 · mosaïque 29 logements, propriétaires
+T.mosaique = () => { const all = []; const ps = shuffle(props); for (let i = 0; i < 29; i++) { const p = ps[i % ps.length]; all.push(src(p, pick(photos(p)))); }
   const e = 6.4;
-  return { aud: 'O', props: [], music: 'neon', dur: e + 3 + 5.3, cap: capO(pick(['Nous gérons 48 logements entre Casablanca, Marrakech et El Jadida.', '48 logements. 3 villes. Une seule équipe.', 'Le prochain logement que nous gérons, c\'est peut-être le vôtre.'])),
+  return { aud: 'O', props: [], music: 'neon', dur: e + 3 + 5.3, cap: capO(pick(['Nous gérons 29 logements entre Casablanca, Marrakech et El Jadida.', '29 logements. 3 villes. Une seule équipe.', 'Le prochain logement que nous gérons, c\'est peut-être le vôtre.'])),
     layers: [{ k: 'bg', a: 0, b: 40, color: '#1a1012', anim: 'none' },
       { k: 'grid', srcs: all, cols: 8, tw: 250, th: 330, a: -1.2, b: e, z0: 2.6, z1: .52, zdur: 2.4, stag: .022, r0: -8, r1: -4 },
       { k: 'dim', a: 0, b: e, z: 3, grad: 'radial-gradient(circle at 50% 50%,rgba(0,0,0,.65),rgba(0,0,0,.25) 70%)' },
       { k: 'text', cls: 'sans', html: 'Nous gérons', center: 1, y: 540, a: 0, din: .01, b: e, z: 22 },
-      { k: 'counter', from: 0, to: 48, a: -.5, b: e, dur: 1.8, center: 1, y: 640, size: 420, anim: 'none' },
+      { k: 'counter', from: 0, to: 29, a: -.5, b: e, dur: 1.8, center: 1, y: 640, size: 420, anim: 'none' },
       { k: 'text', cls: 'kick', html: 'logements', center: 1, y: 1110, a: 0, din: .01, b: e, size: 46 },
       { k: 'chip', html: 'CASABLANCA', pin: 1, x: 120, y: 1260, a: 2.2, b: e }, { k: 'chip', html: 'MARRAKECH', pin: 1, x: 300, y: 1370, a: 2.7, b: e }, { k: 'chip', html: 'EL JADIDA', pin: 1, x: 560, y: 1480, a: 3.2, b: e },
       ...soft(take(freshProps()[0], 2), e, 1.5), dimB(e, e + 3),
