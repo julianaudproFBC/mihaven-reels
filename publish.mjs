@@ -5,6 +5,8 @@ const API = 'https://graph.facebook.com/v21.0';
 const IG_ID = process.env.IG_ID || '17841475966746330'; // @mihaven.ma
 const token = process.env.IG_TOKEN, base = (process.env.PAGES_URL || '').replace(/\/$/, '');
 if (!token) { console.log('IG_TOKEN absent : rien à faire'); process.exit(0); }
+// Julian (04/12, sur a012 : « c'est catastrophique ») : tant que le fichier PAUSE existe, rien ne part. Le supprimer pour reprendre.
+if (fs.existsSync('PAUSE')) { console.log('PAUSE : publication arrêtée (' + fs.readFileSync('PAUSE', 'utf8').trim() + ')'); process.exit(0); }
 const queue = JSON.parse(fs.readFileSync('queue.json', 'utf8'));
 const done = JSON.parse(fs.readFileSync('published.json', 'utf8'));
 const next = queue.find(q => !done.some(d => d.id === q.id));
